@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"
+xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form Add</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="container">
+    <h3 class="text-center">Add Patient</h3> <br>
+
+    <form th:action="@{/patients/save}" method="post" th:object="${patient}">
+
+        <!-- ID -->
+        <div class="form-group">
+            <label>Mã bệnh nhân</label>
+            <input type="text" class="form-control" th:field="*{id}" placeholder="BN_001">
+            <small class="text-danger"
+                   th:if="${#fields.hasErrors('id')}"
+                   th:errors="*{id}"></small>
+        </div>
+
+        <!-- Fullname -->
+        <div class="form-group">
+            <label>Họ tên</label>
+            <input type="text" class="form-control" th:field="*{fullname}" placeholder="Nguyen Van A">
+            <small class="text-danger"
+                   th:if="${#fields.hasErrors('fullname')}"
+                   th:errors="*{fullname}"></small>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="form-group">
+            <label>Ngày sinh</label>
+            <input type="date" class="form-control" th:field="*{dob}">
+            <small class="text-danger"
+                   th:if="${#fields.hasErrors('dob')}"
+                   th:errors="*{dob}"></small>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+            <label>Số điện thoại</label>
+            <input type="text" class="form-control" th:field="*{phone}" placeholder="0987654321">
+            <small class="text-danger"
+                   th:if="${#fields.hasErrors('phone')}"
+                   th:errors="*{phone}"></small>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+            <label>Địa chỉ</label>
+            <input type="text" class="form-control" th:field="*{address}" placeholder="Ha Noi">
+            <small class="text-danger"
+                   th:if="${#fields.hasErrors('address')}"
+                   th:errors="*{address}"></small>
+        </div>
+
+        <!-- Symptom -->
+        <div class="form-group">
+            <label>Triệu chứng</label>
+            <input type="text" class="form-control" th:field="*{symptom}" placeholder="Đau đầu">
+            <small class="text-danger"
+                   th:if="${#fields.hasErrors('symptom')}"
+                   th:errors="*{symptom}"></small>
+        </div>
+
+        <!-- Date of Admission -->
+        <div class="form-group">
+            <label>Ngày nhập viện</label>
+            <input type="date" class="form-control" th:field="*{dateOfAdmission}">
+            <small class="text-danger"
+                   th:if="${#fields.hasErrors('dateOfAdmission')}"
+                   th:errors="*{dateOfAdmission}"></small>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary mt-3">Lưu</button>
+
+    </form>
+
+
+</div>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
